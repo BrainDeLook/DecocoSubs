@@ -1,0 +1,25 @@
+DecocoSubs Binary License 1.0
+
+Copyright (c) 2026 BrainDeLook. All rights reserved.
+
+This license governs the original BrainDeLook material included in the
+official DecocoSubs distribution, including the extension, renderer,
+installer, documentation and artwork. BrainDeLook retains ownership.
+
+You may download, install and use the official release free of charge for
+personal or professional work. You may keep a backup for your own use and
+share links to the official download page.
+
+Prior written permission from BrainDeLook is required to sell, resell, rent,
+sublicense, charge for access to, redistribute or publish the official
+distribution or the original material it contains. The same applies to
+modified copies and inclusion in other products, bundles or subscriptions.
+This license grants no right to modify or republish the proprietary material.
+
+Third-party components keep their own licenses. See THIRD_PARTY.md and the
+notices shipped with the installer. This license does not restrict rights
+granted directly under those licenses or rights guaranteed by applicable law.
+
+To the extent permitted by law, the software is provided as is, without
+warranties. BrainDeLook is not liable for losses arising from use of the
+software to the extent such liability may lawfully be excluded.
