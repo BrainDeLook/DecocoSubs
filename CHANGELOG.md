@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.14.3 — 2026-11-30 (stable)
+
+- Общие настройки открываются кнопкой с шестерёнкой. Язык панели можно выбрать вручную или брать из Audition. Здесь же настраивается предложение импорта меток при открытии субтитров.
+- Прозрачность подложки основной реплики ASS и SRT регулируется от 0 до 100%. Исходное значение — 50%.
+- SESX можно переносить вместе с папкой `DecocoSubs Media`. Панель восстанавливает привязку субтитров, выбранного актёра, режим показа и смещение. Из списка реплик можно перейти к последней выбранной строке.
+- При импорте видео можно указать конкретную пустую дорожку для звука или выбрать первую свободную. Наличие места проверяется до перекодирования.
+- Окно выбора файла открывается на мониторе Audition, если Windows запомнила положение за его пределами. Английская документация и установщик обновлены.
+
+- The gear button opens plugin settings, including panel language and the automatic marker prompt.
+- The main subtitle background has adjustable transparency for ASS and SRT. The default stays at 50%.
+- Saved projects can travel with their `DecocoSubs Media` folder. Actor selection, actor-only preview, subtitle offset and the last selected cue are remembered by session.
+- Video import can use the first empty audio track or a specific empty track. The destination is checked before transcoding.
+
 ## 0.14.2 — 2026-11-29 (stable)
 
 - В разделе «Отображение» одна настройка подложки для основной реплики SRT и ASS. У подсказки отдельная настройка.

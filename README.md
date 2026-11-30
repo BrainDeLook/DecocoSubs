@@ -32,7 +32,9 @@ It installs as an Audition panel: **Window → Extensions → DecocoSubs**. Dock
 
 ## Getting started
 
-1. Download **DecocoSubs-Setup-0.14.2.exe** from the [latest release](https://github.com/BrainDeLook/DecocoSubs/releases/latest).
+Open **Plugin settings → Panel language** to choose **Match Audition**, **Русский**, or **English**. The choice applies across sessions. Match Audition uses English when the Audition language has no translation.
+
+1. Download the Windows installer from the [latest release](https://github.com/BrainDeLook/DecocoSubs/releases/latest).
 2. Run the installer. It installs the extension for your Windows user, with documentation and an uninstaller.
 3. For this unsigned local CEP extension, enable the installer's **PlayerDebugMode** option if your CEP configuration requires it. This is a shared Adobe CEP setting.
 4. Open Audition, then **Window → Extensions → DecocoSubs**. After an upgrade, save your work and restart Audition if the panel has not refreshed.
@@ -45,27 +47,29 @@ The installer does **not** include Adobe Audition. Both the extension and the Wi
 
 **Actor profiles.** Load an ASS file with populated Name/Actor fields. Select the actors to recolor, then choose their colors. Matching ignores case and redundant whitespace, so a remembered actor can be recognized in another file. Use the HEX field beside each swatch to type, copy or paste a color such as `#12ABEF`. Text-editing shortcuts stay in focused panel editors; Audition shortcuts are released when you leave them. The remembered-actors list lets you edit or forget profiles even when they are absent from the current file. SRT and empty actor names do not provide actor-specific matching.
 
-**Session memory.** Saved SESX sessions keep separate subtitle paths. Switching sessions clears the old preview before restoring the current session's file. Unsaved-session selections last until Audition closes. A missing file is highlighted in the panel without an intrusive error dialog.
+**Portable projects.** Move the saved SESX and its `DecocoSubs Media` folder together. DecocoSubs finds the linked subtitles from the project folder after a move. Open older projects once in this version before moving them to register their subtitle links. The panel highlights a missing subtitle file.
+
+**Resume a session.** DecocoSubs restores the selected actor, **Show only this actor on video**, the preceding-cue hint, and the subtitle offset for each saved session. Click **Resume last cue** in **Cues** to jump to the last cue you selected.
 
 **Playback.** Size and offset changes apply immediately, including while paused. The rendering helper belongs to the panel and its Audition process; closing either stops it. There is no Windows startup entry or standalone launcher.
 
 ## Markers, when you need them
 
-**Add the video to the multitrack session before importing markers.** Click **Метки Audition…** to open the shared import/export dialog. In **Дополнительно: импорт и CSV**, an optional checkbox also offers this dialog when you load subtitles; loading subtitles alone never forces an import.
+**Add the video to the multitrack session before importing markers.** Click **Audition markers…** to open the import and export dialog. To show it when you open a subtitle file, enable **Offer to import markers when opening subtitles** under **Plugin settings**. Import starts after confirmation.
 
-- Choose **all cues** or **selected ASS actors**.
-- Choose **session markers** or **source-audio markers** for an explicitly selected clip.
-- Independently enable **range markers** to preserve cue durations; otherwise create point markers.
-- Configure names, descriptions and numbering, including **Маркер 1 (25)**: filtered number followed by the original cue number.
-- Import directly or save a tab-separated UTF-8 CSV. Existing CSV files are not overwritten.
+- Choose **All cues** or **Selected actors**. Actor filtering requires an ASS file with actor names.
+- Set **Destination** to **In the multitrack session** or **In the clip’s source audio**. Select a clip for source-audio markers.
+- Turn on **Range markers** to preserve cue durations. With the option off, the import creates point markers.
+- Choose names, descriptions, and numbering under **Names and descriptions**. **Renumber from 1: Marker 1 (25)** puts the sequence number before the original cue number in parentheses.
+- Click **Import** or use **Export CSV…** to save a tab-separated UTF-8 file. If a CSV already exists, DecocoSubs writes a new file.
 
-Exact marker duplicates are skipped. Existing markers are never removed; this is a one-way import. A confirmed import waits for playback to stop, and the dialog closes after success. Preview offset also affects marker timing: a positive offset moves markers earlier.
+Import skips exact duplicates and keeps existing markers. A confirmed import waits for playback to stop, and the dialog closes after success. A positive subtitle offset moves imported markers earlier. Use **Move markers…** when changes to the subtitle file call for updating matching session markers.
 
 Source-audio import supports whole, untrimmed and unstretched clips, including clips moved along the timeline. Cues outside the clip are skipped and ranges are intersected with its bounds. Source markers belong to the linked audio and can appear in its other clips. **Saving SESX does not save source-audio metadata:** audio extracted from video may need to be saved separately, for example as WAV. DecocoSubs never overwrites the video automatically.
 
 ## Linked subtitle timing
 
-Enable **Связать интервалы с субтитрами** (link range markers to subtitles). Enable it **before importing range markers**. Moving marker boundaries updates the corresponding subtitle cue; shifting both boundaries preserves duration. Session and source-audio markers are supported.
+Enable **Link ranges to subtitles** before importing range markers. Moving marker boundaries updates the corresponding subtitle cue. Shifting both boundaries preserves duration. This works with session markers and source-audio markers.
 
 New linked markers carry a `[DecocoSubs:…]` ID in their descriptions. Keep that ID to preserve the link; renaming a marker is fine. Existing untagged markers are not automatically linked. Ambiguous copies are ignored, and deleting a marker does not delete its subtitle.
 
@@ -73,29 +77,27 @@ Timing overrides are stored locally per saved SESX and exact subtitle-file revis
 
 ## Stereo downmix
 
-**В стерео** creates a stereo WAV through Audition and relinks the selected full audio clip while preserving its position and duration. Optional **Автоматически для новых видео** is off by default and processes multichannel video clips in the active session, including video already loaded when enabled; it waits for audio import to finish. Mono and stereo are skipped. Copies live in `DecocoSubs Media` beside the session (beside the source for an unsaved session); move this folder with the project. Original video stays unchanged.
+**Convert to stereo** creates a stereo WAV through Audition and relinks the selected full audio clip while preserving its position and duration. **Automatically for new videos** is off by default. When enabled, it processes multichannel video clips in the active session and waits for audio import to finish. Mono and stereo are skipped. Keep the `DecocoSubs Media` folder with the session to retain the WAV copies.
 
-Only known surround layouts and full, unstretched clips are supported. **Вернуть исходный** restores an unchanged converted clip until Audition restarts. API relinking is not a separate Ctrl+Z history step.
+Stereo conversion supports known surround layouts and full, unstretched clips. **Restore original** restores an unchanged converted clip until Audition restarts.
 
 ## Embedded video subtitles
 
 Drop a local MKV, MP4 or another supported video into **DecocoSubs** to choose an embedded track by language, title and codec. ASS retains styling and actor names; other supported text tracks are extracted to SRT. Bitmap subtitles require OCR and are listed as unavailable. Videos with no subtitle tracks can still be inserted without subtitles.
 
-**Prepare a compatible copy** is enabled by default and remembered in the video import dialog. For HEVC, it prepares H.264 with PCM 24-bit audio before opening the video in Audition. For other video codecs, it copies the picture and converts E-AC-3, AC-3, DTS, TrueHD/MLP, Opus and Vorbis audio to PCM. A single track in another audio format can be retried as PCM if the original fails to open. Choose the audio track in the dialog. The copy preserves the selected track's channel count and sample rate. Conversion runs only when adding video to Multitrack.
-
-When the picture is copied, DecocoSubs checks all video timestamps. Millisecond-rounded constant frame rates are restored to an exact cadence; genuine variable frame rates and gaps are retained. This fixes black playback seen after about 12:36 in affected copies. Updates create fresh copies; existing sessions keep their current video references until you replace them.
+When adding video to multitrack, DecocoSubs creates a compatible MOV with H.264 video and 24-bit PCM audio. Choose the source stream under **Audio track** if the file has multiple audio streams. If you're extracting subtitles only, DecocoSubs skips the video conversion.
 
 Save the Audition session before converting video. Compatible MOV copies are stored and reused in the `DecocoSubs Media` folder next to the SESX. Keep that folder with your project. Older sessions can still reference copies in AppData.
 
-During video import the footer shows the current stage and FFmpeg progress. If the selected FFmpeg can encode a test frame with NVIDIA NVENC, HEVC conversion offers **CPU** and **NVIDIA NVENC**. The choice is remembered. NVENC accelerates H.264 encoding.
+During video import the footer shows the current stage and FFmpeg progress. If FFmpeg can encode a test frame with NVIDIA NVENC, **H.264 encoder** offers **CPU** and **NVIDIA NVENC**. DecocoSubs remembers your encoder choice.
 
-Optional **Добавить видео в мультитрек** inserts Video Reference and audio at the start of the first empty audio track. An active, stopped multitrack session is required; Waveform is never treated as a session with tracks. Audition may ask before replacing an existing video reference. Subtitles and the optional marker prompt are loaded after insertion completes. Automatic stereo downmix remains a separate option.
+Enable **Add video to multitrack** to insert the picture into Video Reference. Under **Audio destination**, choose **First available** or a specific empty track for its audio. DecocoSubs checks that the track is available before converting the video. Stop playback before importing. Audition may ask before replacing an existing video reference. Subtitles and the optional marker prompt appear after insertion completes.
 
-An existing **FFmpeg** is required: the extension checks Subtitle Edit, its own `bin` and PATH, or lets you select `ffmpeg.exe` once. FFmpeg is not bundled in the installer. Save the session before extracting embedded subtitles. The extracted SRT and ASS files are stored and reused in the `DecocoSubs Media` folder next to the SESX. Container font attachments are not installed. Original media is never modified or re-encoded.
+The extension looks for **FFmpeg** in Subtitle Edit, its own `bin` folder, and PATH. Use **Select FFmpeg…** if you need to locate `ffmpeg.exe` yourself. Save the session before extracting embedded subtitles so the extracted SRT and ASS files can be saved to `DecocoSubs Media` next to the SESX.
 
 ## Finding options
 
-The file and marker button stay at the top. Appearance, actor colors and stereo conversion have their own sections. All marker preferences live in one dialog, with naming, opening behavior and CSV options in expandable sections. Section state is remembered, and dialog actions stay visible while settings scroll.
+The file and **Audition markers…** button stay at the top. Use **Cues** for search and navigation, **Display** for subtitle appearance, **Actors and colors** for actor profiles, and **Audio** for stereo conversion. The marker dialog groups naming, opening behavior, and CSV settings into expandable sections.
 
 ## Requirements and limitations
 
@@ -103,13 +105,12 @@ The file and marker button stay at the top. Appearance, actor colors and stereo 
 - **FFmpeg** is required to extract embedded subtitles and prepare compatible audio; reuse an existing installation or select `ffmpeg.exe`. It is not bundled.
 - Current preview geometry assumes **16:9 video**. Other aspect ratios and video-clip offsets need further work.
 - Full-screen and multi-monitor support exists, but every display arrangement has not been validated.
-- User-facing panel controls are currently in Russian. This README is available in English and Russian.
 - Copyright © 2026 BrainDeLook. Official builds are free for personal and professional use under the [DecocoSubs Binary License](BINARY-LICENSE.txt). DecocoSubs is developed privately.
 - Independent project; not affiliated with or endorsed by Adobe.
 
 ### Compound actors
 
-The optional **Разделять актёров через «+»** checkbox in **Актёры и цвета** treats `БРЕЙН + РЫБА + САНЯ` as individual actors in color lists and marker filters. A shared cue belongs to each participant; choosing multiple participants creates only one marker per original cue, including CSV. A leading `[ACTOR]` label matching a participant identifies the speaker for that specific cue, so separately labeled lines with the same compound actor field are colored and filtered independently. Remembered individual colors are reused; the first participant with an enabled color supplies the shared caption color. With no enabled color, ASS styling is retained. The setting is off by default and remembered across sessions. Disabling it restores literal group names and preserved group profiles. The subtitle file is never rewritten.
+Enable **Split actor names joined by “+”** in **Actors and colors** to treat `ALEX + SAM` as individual actors in color lists and marker filters. Shared cues belong to every listed actor. Choosing several participants creates one marker per original cue. A leading label such as `[ALEX]` identifies the speaker for that cue. Otherwise, the first participant with an enabled custom color supplies the shared caption color. With no enabled color, ASS styling is retained. The setting is off by default and remembered across sessions.
 
 ## Settings and maintenance
 
@@ -119,5 +120,22 @@ The optional **Разделять актёров через «+»** checkbox in 
 | Renderer log | `%LOCALAPPDATA%\DecocoSubs\renderer.log` |
 
 Updates preserve actor preferences. Uninstall through Windows **Installed apps**; preferences are retained. See the [changelog](CHANGELOG.md) for release history.
+
+<details>
+<summary><strong>Build from source</strong></summary>
+
+On Windows, install Python 3 with `zstandard`, Node.js, .NET Framework 4.8 and Inno Setup 6.
+
+```powershell
+python tools/fetch_native.py
+./build.ps1 -InnoCompiler 'C:\path\to\Inno Setup 6\ISCC.exe'
+Get-ChildItem tests/*-test.js | ForEach-Object { node $_.FullName }
+```
+
+Native downloads are pinned by SHA-256 in `native-lock.json`. Build output is in `dist/`. Generated dependencies, logs, binaries and owner-only tools are excluded from Git.
+
+To regenerate the matching SVG, PNG and multi-resolution ICO, install Pillow and run `python tools/make_icon.py`. Icon formats share the same geometry.
+
+</details>
 
 <p align="center"><a href="BINARY-LICENSE.txt">Software license</a> · <a href="THIRD_PARTY.md">Third-party notices</a> · <a href="https://github.com/BrainDeLook/DecocoSubs/releases">All releases</a></p>
