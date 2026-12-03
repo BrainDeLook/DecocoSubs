@@ -85,13 +85,15 @@ Stereo conversion supports known surround layouts and full, unstretched clips. *
 
 Drop a local MKV, MP4 or another supported video into **DecocoSubs** to choose an embedded track by language, title and codec. ASS retains styling and actor names; other supported text tracks are extracted to SRT. Bitmap subtitles require OCR and are listed as unavailable. Videos with no subtitle tracks can still be inserted without subtitles.
 
-When adding video to multitrack, DecocoSubs creates a compatible MOV with H.264 video and 24-bit PCM audio. Choose the source stream under **Audio track** if the file has multiple audio streams. If you're extracting subtitles only, DecocoSubs skips the video conversion.
+Under **Video transcoding**, choose **Always** (the default), **Only when incompatible**, or **Never (original file)**. In automatic mode, standard H.264 MP4/MOV with one compatible audio stream opens directly. If only the audio needs preparation, DecocoSubs can copy the picture unchanged into a MOV. Choose the source stream under **Audio track** if the file has multiple audio streams. Original-file mode requires one audio stream and excludes HEVC to avoid known Audition crashes. Subtitle-only extraction skips video preparation.
 
 Save the Audition session before converting video. Compatible MOV copies are stored and reused in the `DecocoSubs Media` folder next to the SESX. Keep that folder with your project. Older sessions can still reference copies in AppData.
 
 During video import the footer shows the current stage and FFmpeg progress. If FFmpeg can encode a test frame with NVIDIA NVENC, **H.264 encoder** offers **CPU** and **NVIDIA NVENC**. DecocoSubs remembers your encoder choice.
 
 Enable **Add video to multitrack** to insert the picture into Video Reference. Under **Audio destination**, choose **First available** or a specific empty track for its audio. DecocoSubs checks that the track is available before converting the video. Stop playback before importing. Audition may ask before replacing an existing video reference. Subtitles and the optional marker prompt appear after insertion completes.
+
+If video playback stutters or goes black in an existing session, stop playback, save the session and select **Repair video…**. DecocoSubs creates an H.264 MOV in `DecocoSubs Media`, replaces the Video Reference clip's source and reopens the same SESX at the current playhead. Audio clips, markers and video placement stay intact. The folder also contains a backup of the SESX from before the replacement.
 
 The extension looks for **FFmpeg** in Subtitle Edit, its own `bin` folder, and PATH. Use **Select FFmpeg…** if you need to locate `ffmpeg.exe` yourself. Save the session before extracting embedded subtitles so the extracted SRT and ASS files can be saved to `DecocoSubs Media` next to the SESX.
 
@@ -120,6 +122,13 @@ Enable **Split actor names joined by “+”** in **Actors and colors** to treat
 | Renderer log | `%LOCALAPPDATA%\DecocoSubs\renderer.log` |
 
 Updates preserve actor preferences. Uninstall through Windows **Installed apps**; preferences are retained. See the [changelog](CHANGELOG.md) for release history.
+
+## Support the project
+
+If DecocoSubs helps with your dubbing workflow, you can buy the author a coffee. Donations are optional.
+
+[![Support via DALink](https://img.shields.io/badge/DALink-Support-F46436?style=for-the-badge)](https://dalink.to/braindelook_)
+[![Support via CloudTips](https://img.shields.io/badge/CloudTips-Cards%20%26%20SBP-FFDD2D?style=for-the-badge)](https://pay.cloudtips.ru/p/e95232e0)
 
 <details>
 <summary><strong>Build from source</strong></summary>

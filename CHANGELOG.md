@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.14.4 — 2026-12-03 (stable)
+
+- Кнопка **Исправить видео…** готовит совместимый H.264 MOV и меняет только видеореференс в текущей сессии. Позиция и обрезка видео, звук и метки сохраняются. Резервная копия SESX остаётся в `DecocoSubs Media`.
+- При импорте видео можно перекодировать всегда, только при несовместимости или никогда. В режиме «Только при несовместимости» доступен прямой импорт совместимых MKV с H.264 и AAC.
+- У копий для Audition исправлена временная шкала видео и контейнера, которая могла вызывать чёрный экран во время воспроизведения.
+- Подсказка следующей реплики поддерживает свой цвет. При плавной смене она постепенно принимает оформление основной реплики. Для ASS и SRT панель резервирует место снизу, когда подсказке его не хватает.
+
+- **Repair video…** creates a compatible H.264 MOV and replaces the video reference in the same SESX. Placement, trims, audio and markers are preserved, with a session backup in `DecocoSubs Media`.
+- Video import supports always converting, converting only when needed, and using the original. Compatible H.264/AAC MKV files can be imported directly when enabled.
+- Corrected video and container timing in converted files to address black playback frames in Audition.
+- The next-cue hint can use a custom color and gradually adopts the main cue style during the transition. ASS and SRT reserve room for the hint when needed.
+
 ## 0.14.3 — 2026-11-30 (stable)
 
 - Общие настройки открываются кнопкой с шестерёнкой. Язык панели можно выбрать вручную или брать из Audition. Здесь же настраивается предложение импорта меток при открытии субтитров.
