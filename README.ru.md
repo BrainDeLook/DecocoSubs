@@ -7,6 +7,10 @@
   <a href="BINARY-LICENSE.txt"><img alt="Лицензия DecocoSubs Binary License 1.0" src="https://img.shields.io/badge/License-Binary--1.0-355d46?style=for-the-badge"></a>
 </p>
 <p align="center"><a href="README.md">English</a> · <strong>Русский</strong> · <a href="#быстрый-старт">Быстрый старт</a> · <a href="#требования-и-ограничения">Требования</a></p>
+<p align="center">
+  <a href="https://dalink.to/braindelook_"><img alt="Поддержать через DALink" src="https://img.shields.io/badge/DALink-Donate-F46436?style=for-the-badge"></a>
+  <a href="https://pay.cloudtips.ru/p/e95232e0"><img alt="Поддержать через CloudTips" src="https://img.shields.io/badge/CloudTips-Donate-FFDD2D?style=for-the-badge"></a>
+</p>
 
 ## Для озвучки и работы с диалогами
 
@@ -129,8 +133,7 @@ DecocoSubs — независимое **CEP-расширение Adobe Audition*
 
 Если DecocoSubs помогает вам в озвучке, можете угостить автора кофе. Поддержка добровольная.
 
-[![Поддержать через DALink](https://img.shields.io/badge/DALink-Поддержать-F46436?style=for-the-badge)](https://dalink.to/braindelook_)
-[![Поддержать через CloudTips](https://img.shields.io/badge/CloudTips-Карты%20и%20СБП-FFDD2D?style=for-the-badge)](https://pay.cloudtips.ru/p/e95232e0)
+[DALink](https://dalink.to/braindelook_) · [CloudTips (карты и СБП)](https://pay.cloudtips.ru/p/e95232e0)
 
 <details>
 <summary><strong>Сборка из исходников</strong></summary>

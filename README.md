@@ -7,6 +7,10 @@
   <a href="BINARY-LICENSE.txt"><img alt="DecocoSubs Binary License 1.0" src="https://img.shields.io/badge/License-Binary--1.0-355d46?style=for-the-badge"></a>
 </p>
 <p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a> · <a href="#getting-started">Getting started</a> · <a href="#requirements-and-limitations">Requirements</a></p>
+<p align="center">
+  <a href="https://dalink.to/braindelook_"><img alt="Donate via DALink" src="https://img.shields.io/badge/DALink-Donate-F46436?style=for-the-badge"></a>
+  <a href="https://pay.cloudtips.ru/p/e95232e0"><img alt="Donate via CloudTips" src="https://img.shields.io/badge/CloudTips-Donate-FFDD2D?style=for-the-badge"></a>
+</p>
 
 ## Made for voice-over work
 
@@ -127,8 +131,7 @@ Updates preserve actor preferences. Uninstall through Windows **Installed apps**
 
 If DecocoSubs helps with your dubbing workflow, you can buy the author a coffee. Donations are optional.
 
-[![Support via DALink](https://img.shields.io/badge/DALink-Support-F46436?style=for-the-badge)](https://dalink.to/braindelook_)
-[![Support via CloudTips](https://img.shields.io/badge/CloudTips-Cards%20%26%20SBP-FFDD2D?style=for-the-badge)](https://pay.cloudtips.ru/p/e95232e0)
+[DALink](https://dalink.to/braindelook_) · [CloudTips (cards and SBP)](https://pay.cloudtips.ru/p/e95232e0)
 
 <details>
 <summary><strong>Build from source</strong></summary>
