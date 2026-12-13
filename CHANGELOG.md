@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.14.6 — 2026-12-14 (stable)
+
+- Ползунок времени показа следующей реплики регулирует длительность относительно стандартного значения с шагом 0,1 с. Стандарт находится в середине, справа до упора — «Всегда». Двойной щелчок возвращает стандарт.
+- Плавная смена работает и после пауз, когда следующая реплика видна к моменту перехода. У опции убрана пометка «эксперимент».
+- Галочка «На видео» у каждого актёра в загруженном ASS сразу меняет видимость его реплик и подсказок. Настройки сохраняются отдельно для каждой сессии.
+- Панель и диалоги уплотнены для маленьких окон. Подпункты визуально отделены от разделов, ползунки подсказки выровнены, а параметры подложки расположены под «ASS простым текстом».
+
+- The next-cue duration slider adjusts the default display time in 0.1-second steps. The center restores the default, the far right means Always, and double-click resets the slider.
+- Smooth transitions work after gaps when the next cue is visible at the transition. The experimental label has been removed.
+- The On video checkbox next to each actor in a loaded ASS file immediately hides or shows their subtitles and hints. Visibility is remembered per session.
+- The panel and dialogs are more compact in small windows. Subsections have clearer hierarchy, hint sliders align, and background settings are below the plain-text ASS option.
+
+
 ## 0.14.5 — 2026-12-13 (stable)
 
 - В настройках плагина можно экспортировать и импортировать цвета актёров. JSON сохраняет имя, цвет и состояние раскраски каждого актёра. Импорт обновляет совпавшие профили и сохраняет остальные.
