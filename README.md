@@ -51,6 +51,8 @@ The installer does **not** include Adobe Audition. Both the extension and the Wi
 
 **Actor profiles.** Load an ASS file with populated Name/Actor fields. Select the actors to recolor, then choose their colors. Matching ignores case and redundant whitespace, so a remembered actor can be recognized in another file. Use the HEX field beside each swatch to type, copy or paste a color such as `#12ABEF`. Text-editing shortcuts stay in focused panel editors; Audition shortcuts are released when you leave them. The remembered-actors list lets you edit or forget profiles even when they are absent from the current file. SRT and empty actor names do not provide actor-specific matching.
 
+**Transfer actor colors.** Open the gear menu and select **Export colors…** to save the actor profiles to JSON. On the other computer, choose **Import colors…**. Matching actor profiles are updated; the other profiles are kept.
+
 **Portable projects.** Move the saved SESX and its `DecocoSubs Media` folder together. DecocoSubs finds the linked subtitles from the project folder after a move. Open older projects once in this version before moving them to register their subtitle links. The panel highlights a missing subtitle file.
 
 **Resume a session.** DecocoSubs restores the selected actor, **Show only this actor on video**, the preceding-cue hint, and the subtitle offset for each saved session. Click **Resume last cue** in **Cues** to jump to the last cue you selected.

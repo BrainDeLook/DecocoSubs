@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.5 — 2026-12-13 (stable)
+
+- В настройках плагина можно экспортировать и импортировать цвета актёров. JSON сохраняет имя, цвет и состояние раскраски каждого актёра. Импорт обновляет совпавшие профили и сохраняет остальные.
+- Цвет актёра в подсказке следующей реплики можно включать и выключать независимо от запасного цвета. При включённом наследовании цвет актёра имеет приоритет.
+- Подсказка и плавная смена работают в ASS, где реплики ссылаются на отсутствующий стиль, если стиль Default расположен внизу.
+
+- Plugin settings can export and import actor colors. The JSON file stores each actor's name, color and enabled state. Import updates matching actors and keeps the remaining profiles.
+- Actor color inheritance for next-cue hints can be toggled independently of the fallback color. When enabled, the actor color takes priority.
+- Next-cue hints and carousel transitions work with undefined ASS styles when the Default style is bottom-aligned.
+
+
 ## 0.14.4 — 2026-12-03 (stable)
 
 - Кнопка **Исправить видео…** готовит совместимый H.264 MOV и меняет только видеореференс в текущей сессии. Позиция и обрезка видео, звук и метки сохраняются. Резервная копия SESX остаётся в `DecocoSubs Media`.
