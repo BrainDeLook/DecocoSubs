@@ -16,7 +16,9 @@
 
 DecocoSubs is an independent **Adobe Audition CEP extension** for people recording dialogue, dubbing or editing audio against a script. Load an SRT or ASS file and read synchronized subtitles over Audition's Video preview, including its full-screen mirror. No intermediate hard-subbed video, encoding queue or separate subtitle player.
 
-It installs as an Audition panel: **Window → Extensions → DecocoSubs**. Dock it in your workspace and use Audition's playback controls as usual. Video and subtitle files remain unchanged.
+It installs as an Audition panel: **Window → Extensions → DecocoSubs**. Dock it in your workspace and use Audition's playback controls. The overlay renders subtitles over the video preview.
+
+This is the public release repository for DecocoSubs. It contains installers, documentation, and third-party notices. The extension is developed in a private source repository.
 
 ## What you get
 
@@ -42,7 +44,7 @@ Open **Plugin settings → Panel language** to choose **Match Audition**, **Ру
 2. Run the installer. It installs the extension for your Windows user, with documentation and an uninstaller.
 3. For this unsigned local CEP extension, enable the installer's **PlayerDebugMode** option if your CEP configuration requires it. This is a shared Adobe CEP setting.
 4. Open Audition, then **Window → Extensions → DecocoSubs**. After an upgrade, save your work and restart Audition if the panel has not refreshed.
-5. Open DecocoSubs and start using it. Version 0.14.1 and later require no activation key.
+5. Open DecocoSubs. The current installer requires no activation key.
 6. Open or drop an **SRT/ASS** file, or drop a video to choose its embedded subtitles. Start playback in Audition.
 
 The installer does **not** include Adobe Audition. Both the extension and the Windows installer are currently unsigned.
@@ -95,7 +97,7 @@ Stereo conversion supports known surround layouts and full, unstretched clips. *
 
 Drop a local MKV, MP4 or another supported video into **DecocoSubs** to choose an embedded track by language, title and codec. ASS retains styling and actor names; other supported text tracks are extracted to SRT. Bitmap subtitles require OCR and are listed as unavailable. Videos with no subtitle tracks can still be inserted without subtitles.
 
-Under **Video transcoding**, choose **Always** (the default), **Only when incompatible**, or **Never (original file)**. In automatic mode, standard H.264 MP4/MOV with one compatible audio stream opens directly. If only the audio needs preparation, DecocoSubs can copy the picture unchanged into a MOV. Choose the source stream under **Audio track** if the file has multiple audio streams. Original-file mode requires one audio stream and excludes HEVC to avoid known Audition crashes. Subtitle-only extraction skips video preparation.
+Under **Video transcoding**, choose **Always** (the default), **Only when incompatible**, or **Never (original file)**. In automatic mode, standard H.264 MP4/MOV with one compatible audio stream opens directly. You can also enable **Import compatible MKV without converting** for MKV with 8-bit H.264 and one compatible AAC audio stream. If only the audio needs preparation, DecocoSubs can copy the picture unchanged into a MOV. Choose the source stream under **Audio track** if the file has multiple audio streams. Original-file mode requires one audio stream and excludes HEVC to avoid known Audition crashes. Subtitle-only extraction skips video preparation.
 
 Save the Audition session before converting video. Compatible MOV copies are stored and reused in the `DecocoSubs Media` folder next to the SESX. Keep that folder with your project. Older sessions can still reference copies in AppData.
 
@@ -109,7 +111,7 @@ The extension looks for **FFmpeg** in Subtitle Edit, its own `bin` folder, and P
 
 ## Finding options
 
-The file and **Audition markers…** button stay at the top. Use **Cues** for search and navigation, **Display** for subtitle appearance, **Actors and colors** for actor profiles, and **Audio** for stereo conversion. The marker dialog groups naming, opening behavior, and CSV settings into expandable sections.
+The file and **Audition markers…** button stay at the top. Use **Cues** for search and navigation, **Display** for subtitle appearance, **Actors** for profiles and visibility, and **Video and audio** for video repair and stereo conversion. In **Actors**, use **Colors and groups** to manage profiles. The marker dialog groups naming and CSV settings. The gear menu has panel language, the automatic marker prompt, and actor-color import and export.
 
 ## Requirements and limitations
 
@@ -117,12 +119,12 @@ The file and **Audition markers…** button stay at the top. Use **Cues** for se
 - **FFmpeg** is required to extract embedded subtitles and prepare compatible audio; reuse an existing installation or select `ffmpeg.exe`. It is not bundled.
 - Current preview geometry assumes **16:9 video**. Other aspect ratios and video-clip offsets need further work.
 - Full-screen and multi-monitor support exists, but every display arrangement has not been validated.
-- Copyright © 2026 BrainDeLook. Official builds are free for personal and professional use under the [DecocoSubs Binary License](BINARY-LICENSE.txt). DecocoSubs is developed privately.
+- Copyright © 2026 BrainDeLook. Official builds are free for personal and professional use under the [DecocoSubs Binary License](BINARY-LICENSE.txt).
 - Independent project; not affiliated with or endorsed by Adobe.
 
 ### Compound actors
 
-Enable **Split actor names joined by “+”** in **Actors and colors** to treat `ALEX + SAM` as individual actors in color lists and marker filters. Shared cues belong to every listed actor. Choosing several participants creates one marker per original cue. A leading label such as `[ALEX]` identifies the speaker for that cue. Otherwise, the first participant with an enabled custom color supplies the shared caption color. With no enabled color, ASS styling is retained. The setting is off by default and remembered across sessions.
+Enable **Split actor names joined by “+”** in **Actors → Colors and groups** to treat `ALEX + SAM` as individual actors in color lists and marker filters. Shared cues belong to every listed actor. Choosing several participants creates one marker per original cue. A leading label such as `[ALEX]` identifies the speaker for that cue. Otherwise, the first participant with an enabled custom color supplies the shared caption color. With no enabled color, ASS styling is retained. The setting is off by default and remembered across sessions.
 
 ## Settings and maintenance
 
@@ -138,22 +140,5 @@ Updates preserve actor preferences. Uninstall through Windows **Installed apps**
 If DecocoSubs helps with your dubbing workflow, you can buy the author a coffee. Donations are optional.
 
 [DALink](https://dalink.to/braindelook_) · [CloudTips (cards and SBP)](https://pay.cloudtips.ru/p/e95232e0)
-
-<details>
-<summary><strong>Build from source</strong></summary>
-
-On Windows, install Python 3 with `zstandard`, Node.js, .NET Framework 4.8 and Inno Setup 6.
-
-```powershell
-python tools/fetch_native.py
-./build.ps1 -InnoCompiler 'C:\path\to\Inno Setup 6\ISCC.exe'
-Get-ChildItem tests/*-test.js | ForEach-Object { node $_.FullName }
-```
-
-Native downloads are pinned by SHA-256 in `native-lock.json`. Build output is in `dist/`. Generated dependencies, logs, binaries and owner-only tools are excluded from Git.
-
-To regenerate the matching SVG, PNG and multi-resolution ICO, install Pillow and run `python tools/make_icon.py`. Icon formats share the same geometry.
-
-</details>
 
 <p align="center"><a href="BINARY-LICENSE.txt">Software license</a> · <a href="THIRD_PARTY.md">Third-party notices</a> · <a href="https://github.com/BrainDeLook/DecocoSubs/releases">All releases</a></p>
