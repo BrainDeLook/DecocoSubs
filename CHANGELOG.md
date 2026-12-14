@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.7 — 2026-12-14 (stable)
+
+- В отдельном разделе «Стиль ASS» доступны оформление из файла и предустановки «Компактный · Arial» и «Крупный · Tahoma». Они применяются к диалогам в предпросмотре, сохраняя надписи и исходный файл.
+- Подложка следующей реплики теперь рассчитывается по видимым буквам, с одинаковыми отступами по краям.
+
+- The new ASS style section offers the file's original style, Compact · Arial, and Large · Tahoma. Presets style dialogue in the preview while preserving signs and the source file.
+- The next-cue background now fits the visible text with balanced side padding.
+
 ## 0.14.6 — 2026-12-14 (stable)
 
 - Ползунок времени показа следующей реплики регулирует длительность относительно стандартного значения с шагом 0,1 с. Стандарт находится в середине, справа до упора — «Всегда». Двойной щелчок возвращает стандарт.
