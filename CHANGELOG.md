@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.8 — 2026-12-23 (stable)
+
+- Исправлено экранирование кавычек, обратных слэшей, управляющих символов и разделителей строк при передаче путей и имён маркеров в ExtendScript: файлы и маркеры с такими символами в именах больше не ломают обновление оверлея и синхронизацию маркеров.
+- Снижена нагрузка панели: пока аудио не открыто, опрос хоста замедляется, а перетаскивание ползунка размера субтитров применяет размер сразу, но сохраняет настройки только при отпускании.
+- Удалён неиспользуемый код офлайн-лицензий; версия сборки теперь берётся из одного файла, установщик и манифест собираются с проверкой соответствия версии, а CI закрепляет версии Actions и запускает все тесты.
+
+- Fixed escaping of quotes, backslashes, control characters and line separators when passing paths and marker names to ExtendScript, so files and markers with such characters no longer break overlay updates and marker sync.
+- Reduced panel load: host polling slows down while no audio is open, and dragging the subtitle size slider applies the size immediately but saves settings only on release.
+- Removed unused offline licensing code; the build version now comes from a single file, the installer and manifest are checked against it, and CI pins Actions versions and runs all tests.
+
 ## 0.14.7 — 2026-12-14 (stable)
 
 - В отдельном разделе «Стиль ASS» доступны оформление из файла и предустановки «Компактный · Arial» и «Крупный · Tahoma». Они применяются к диалогам в предпросмотре, сохраняя надписи и исходный файл.
